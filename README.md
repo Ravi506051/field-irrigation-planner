@@ -1,44 +1,72 @@
 # Field Irrigation Planner
 
-A transparent rule-based demo that turns soil moisture, expected rain and crop stage into a simple review suggestion.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Domain](https://img.shields.io/badge/Domain-Agriculture-6B8E23)
+![Approach](https://img.shields.io/badge/Approach-Rule%20Based-795548)
 
-**Stack:** Python ? decision rules ? agriculture
+A transparent, explainable Python project that converts soil moisture, expected rainfall and crop stage into a reviewable irrigation recommendation.
 
-## Features
+## What this project demonstrates
 
-- Validates input ranges and crop-stage names.
-- Uses stage-specific demo target values.
-- Discounts forecast rainfall and caps the suggested amount.
-- Returns the action together with a plain-language reason.
+- Designing explicit decision logic without a hidden ML model
+- Input validation and domain-rule organization
+- Stage-specific target values
+- Rainfall adjustment and irrigation amount capping
+- Human-readable explanations for every recommendation
 
-## Method
+## Example workflow
 
-The planner estimates a simple projected moisture value, compares it with an illustrative stage target and emits either `hold_and_recheck` or `consider_irrigation`.
+```text
+Field reading
+  |-- soil moisture
+  |-- forecast rainfall
+  `-- crop stage
+        |
+        v
+Apply rain and stage rules
+        |
+        v
+Project moisture + compare target
+        |
+        v
+hold_and_recheck / consider_irrigation
+```
+
+## Supported stages
+
+| Crop stage | Demo target moisture |
+|---|---:|
+| Establishment | 34% |
+| Vegetative | 30% |
+| Flowering | 36% |
+| Maturity | 26% |
 
 ## Run locally
 
-```bash
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
 
-## Data
+## Example output
 
-Three example readings are embedded in `main.py`; the rules and numbers are illustrative.
+```text
+Field 1: soil_moisture_pct=24.0, forecast_rain_mm=0.0, crop_stage='vegetative'
+consider_irrigation | demo amount: 6.3 mm
+Projected moisture is below the demo target; review field conditions.
+```
+
+## Project structure
+
+```text
+field-irrigation-planner/
+|-- main.py
+|-- requirements.txt
+`-- README.md
+```
 
 ## Limitations
 
-This is not calibrated for any crop, soil, sensor or local climate. Treat it as a software demonstration, not agronomic advice.
-
-## Repository layout
-
-```text
-.
-??? main.py
-??? requirements.txt
-??? LICENSE
-??? README.md
-```
+The embedded rules are illustrative and are not calibrated for a real crop, soil profile or climate. This project is for software demonstration and should not replace agronomic advice.
